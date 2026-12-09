@@ -1,5 +1,14 @@
 # Change Log
 
+### 1.13.0 (Dec 9, 2026)
+* Added audio recovery for calls whose audio device fails to start or stops working during a call.
+  * Added `SendBirdCall.setAudioAutoRecovery(isEnabled:)`. When enabled, the SDK restarts audio playout and recording without renegotiating the call when the audio device fails to start, when it could not start because the audio session could not be activated, and when the audio of a `DirectCall` stalls. It is disabled by default.
+  * Added `SendBirdCall.recoverAudio()`, which puts the audio session configuration back and restarts audio for all ongoing calls (`DirectCall` and `Room`), including calls on hold.
+  * Added `SendBirdCallDelegate.didFailToStartAudio(error:)`, which is called when the audio device fails to start during a call.
+  * Added `DirectCallDelegate.didDetectAudioStall(_:)`, which is called when a connected `DirectCall` stops playing or sending audio for about 3 seconds.
+* Fixed an issue where the caller could not be heard when CallKit activated the audio session after the call was connected.
+* Updated the WebRTC dependency to `sendbird-webrtc-ios` 1.12.0 (M158). If your app also depends on `sendbird-webrtc-ios` directly, change its version requirement to 1.12.x.
+
 ### 1.12.3 (Sep 28, 2026)
 * Improved WebSocket connection stability by switching from a bundled third-party WebSocket library to Apple's native `URLSessionWebSocketTask`. This also resolves a crash (`_inputStreamCallbackFunc`) that could occur when the connection was closed.
 * Fixed an issue where an outgoing direct call kept ringing until timeout instead of ending immediately when the callee was already on another call.
