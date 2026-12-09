@@ -11,13 +11,13 @@ let package = Package(
             targets: ["SendBirdCallsTarget"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/sendbird/sendbird-webrtc-ios", "1.10.0"..<"1.11.0")
+        .package(url: "https://github.com/sendbird/sendbird-webrtc-ios", "1.12.0"..<"1.13.0")
     ],
     targets: [
         .binaryTarget(
             name: "SendBirdCalls",
-            url: "https://github.com/sendbird/sendbird-calls-ios/releases/download/1.12.3/SendBirdCalls.xcframework.zip",
-            checksum: "7db20ef0185f4e0982f9b1fc6b9dd52452e48e0d66d5385915a8116c1476ced8"
+            url: "https://github.com/sendbird/sendbird-calls-ios/releases/download/1.13.0/SendBirdCalls.xcframework.zip",
+            checksum: "bf24d092b15870b5a2127257cd0852c2b13d995144bceadcc2627e885adaddd5"
         ),
         .target(name: "SendBirdCallsTarget",
                 dependencies: [
